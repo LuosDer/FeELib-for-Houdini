@@ -13,17 +13,17 @@ def isNumber(strInput):
 
 
 def valueType(strInput):
+    """Return 0 for decimal integers, 1 for other float inputs, 2 otherwise."""
+    try:
+        int(strInput, 10)
+        return 0
+    except (ValueError, TypeError):
+        pass
     try:
         float(strInput)
-        if isinstance(eval(strInput), int):
-            return 0
-        else:
-            return 1
-    except ValueError:
-        pass
-
-    return 2
-
+        return 1
+    except (ValueError, TypeError, OverflowError):
+        return 2
 
 
 def findValueByKey(arg, key):
